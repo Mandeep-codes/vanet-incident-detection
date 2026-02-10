@@ -1,0 +1,151 @@
+# Installation Requirements
+
+## Required Software
+
+### 1. NS-3 Network Simulator
+- **Version**: 3.36 or later (recommended: 3.41)
+- **Download**: https://www.nsnam.org/releases/
+- **Installation guide**: https://www.nsnam.org/docs/tutorial/html/getting-started.html
+
+### 2. Python
+- **Version**: 3.7 or later (you have 3.12 ✓)
+- **Check**: `python3 --version`
+
+### 3. C++ Compiler
+- **macOS**: Xcode Command Line Tools
+  ```bash
+  xcode-select --install
+  ```
+- **Linux**: g++ 7.x or later
+  ```bash
+  sudo apt-get install g++
+  ```
+
+### 4. CMake (if using NS-3 3.36+)
+- **Version**: 3.10 or later
+- **macOS**: `brew install cmake`
+- **Linux**: `sudo apt-get install cmake`
+
+### 5. NetAnim (for visualization)
+- Usually comes with NS-3 installation
+- Located in: `ns-allinone-X.XX/netanim-X.XXX/`
+
+## Optional but Recommended
+
+### Qt (for NetAnim GUI)
+- **macOS**: `brew install qt@5`
+- **Linux**: `sudo apt-get install qt5-default`
+
+### Boost Libraries
+- **macOS**: `brew install boost`
+- **Linux**: `sudo apt-get install libboost-all-dev`
+
+## macOS Specific Dependencies
+
+```bash
+# Install Homebrew if not already installed
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Install all dependencies
+brew install cmake python3 qt@5 boost gsl
+
+# Install Xcode Command Line Tools
+xcode-select --install
+```
+
+## Ubuntu/Debian Dependencies
+
+```bash
+sudo apt-get update
+sudo apt-get install -y \
+    g++ \
+    python3 \
+    python3-dev \
+    cmake \
+    ninja-build \
+    git \
+    mercurial \
+    wget \
+    qt5-default \
+    libboost-all-dev \
+    libgsl-dev
+```
+
+## Verify Installation
+
+After installing NS-3, verify it works:
+
+```bash
+cd ~/ns-allinone-3.41/ns-3.41
+./ns3 configure --enable-examples --enable-tests
+./ns3 build
+./ns3 run first
+```
+
+If you see "Hello Simulator" output, NS-3 is working! ✓
+
+## Project-Specific Requirements
+
+- **Disk space**: ~2GB for NS-3 + dependencies
+- **RAM**: 4GB minimum (8GB recommended for compilation)
+- **Build time**: 10-30 minutes depending on system
+
+## Quick Installation Check
+
+Run this to check what you have:
+
+```bash
+python3 --version           # Should show 3.7+
+cmake --version            # Should show 3.10+
+g++ --version              # Should show 7.x+
+ls ~/ns-allinone-*/ns-3.*  # Should find NS-3 directory
+```
+
+## Troubleshooting
+
+### macOS: "command not found: brew"
+Install Homebrew first:
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+### Linux: "E: Unable to locate package qt5-default"
+On Ubuntu 21.04+:
+```bash
+sudo apt-get install qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools
+```
+
+### NS-3 build fails
+Make sure you have all dependencies:
+```bash
+# macOS
+brew install cmake boost gsl
+
+# Linux
+sudo apt-get install cmake libboost-all-dev libgsl-dev
+```
+
+### Python version issues
+Ensure Python 3 is default:
+```bash
+python3 --version  # Use python3 explicitly
+```
+
+## Installation Script
+
+For automated macOS setup:
+```bash
+./setup_mac.sh
+```
+
+For automated run:
+```bash
+python3 run_simulation.py
+```
+
+## Support Resources
+
+- **NS-3 Documentation**: https://www.nsnam.org/documentation/
+- **NS-3 Tutorial**: https://www.nsnam.org/docs/tutorial/html/
+- **NS-3 Forums**: https://groups.google.com/g/ns-3-users
+- **VANET Module**: https://www.nsnam.org/docs/models/html/wave.html
